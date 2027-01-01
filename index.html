@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="LatihanKu — catatan latihan, timer, jadwal, dan progres kebugaran.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>LatihanKu — Fitness Tracker</title>
+<style>
+:root{--bg:#080e1b;--panel:#101a2b;--panel2:#142238;--line:#23334b;--text:#edf4ff;--muted:#91a2bb;--blue:#4f8cff;--green:#42d6a4;--yellow:#f7c96b;--red:#ff7d89;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#17345a 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:22px 18px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#4389ff,#35d6a2);display:grid;place-items:center;color:#071322;font-size:23px;font-weight:900;box-shadow:0 8px 28px #3278ff35}.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}.brand small{color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}
+.btn{border:1px solid var(--line);background:#17263b;color:var(--text);border-radius:13px;padding:10px 14px;font-weight:650}.btn.primary{background:linear-gradient(135deg,#4c8cff,#3675e8);border:0;color:white}.btn.ghost{background:transparent}.btn:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1.45fr .9fr;gap:18px}.stack{display:grid;gap:18px}.card{background:linear-gradient(145deg,#121f33,#0e192a);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 12px 35px #0002}.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#173b68,#13283e 65%,#123b3c)}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff17;border-radius:50%;right:-75px;top:-105px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.eyebrow{color:#a9c8ff;text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:800}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.12;max-width:560px;margin:9px 0}.hero p{color:#c0d2e8;margin:0 0 18px;max-width:530px}.hero .btn{position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.metric{background:#07162966;border:1px solid #ffffff13;border-radius:15px;padding:12px}.metric strong{display:block;font-size:22px}.metric span{font-size:11px;color:#b4c8e0}
+.progress{height:9px;border-radius:99px;background:#26364b;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px;width:0;transition:width .25s}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{border:1px solid var(--line);background:#0b1627;border-radius:13px;padding:9px 3px;text-align:center;color:var(--muted);font-size:11px}.day b{display:block;color:var(--text);font-size:14px;margin-top:3px}.day.today{border-color:var(--blue);background:#18345a}.day.done:after{content:"✓";display:block;color:var(--green);font-weight:900}
+.activity-list{display:grid;gap:9px}.activity{display:flex;align-items:center;gap:12px;background:#0b1627;border:1px solid var(--line);padding:12px;border-radius:15px}.activity .ico{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#1b3451;font-size:20px;flex-shrink:0}.activity .info{flex:1;min-width:0}.activity strong{display:block}.activity small{color:var(--muted)}.activity .right{text-align:right}.activity .right small{display:block}.check{width:25px;height:25px;accent-color:var(--green)}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0b1423ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:5px}.nav button{flex:1;max-width:150px;border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:12px;font-size:11px}.nav button span{display:block;font-size:19px}.nav button.active{color:#9fc1ff;background:#1a3150}
+.page{display:none}.page.active{display:block}.form-row{display:flex;gap:9px;flex-wrap:wrap}.field{display:grid;gap:5px;flex:1;min-width:110px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#091525;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}input:focus,select:focus{border-color:var(--blue)}
+.timer-box{text-align:center;padding:26px 12px}.timer-time{font-size:clamp(48px,12vw,72px);font-weight:800;letter-spacing:-3px;font-variant-numeric:tabular-nums}.timer-ring{width:190px;height:190px;border:8px solid #233a58;border-top-color:var(--green);border-radius:50%;display:grid;place-items:center;margin:12px auto 20px}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.log-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.log-item:last-child{border:0}.tag{font-size:11px;color:var(--green);background:#14372f;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}.toast{position:fixed;left:50%;bottom:85px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e9f3ff;color:#0a1627;padding:10px 16px;border-radius:12px;font-weight:700;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#71839d;font-size:11px;margin-top:25px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.app{padding:16px 13px 100px}.card{padding:16px}.top-actions .install-text{display:none}.metrics{gap:7px}.metric strong{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">L</div><div><h1>LatihanKu</h1><small>Gerak hari ini, lebih kuat esok.</small></div></div>
+ <div class="top-actions"><button class="btn ghost" id="installBtn" hidden>＋ <span class="install-text">Pasang aplikasi</span></button><button class="btn" id="notifBtn">🔔</button></div>
+</header>
+
+<main>
+<section class="page active" id="page-home">
+ <div class="grid">
+  <div class="stack">
+   <div class="card hero">
+    <div class="eyebrow" id="greeting">HARI INI</div>
+    <h2>Bangun kebiasaan<br>aktif dan sehat.</h2>
+    <p>Latihan tidak harus sempurna. Mulai dari kemampuanmu, lakukan dengan aman, dan konsisten.</p>
+    <button class="btn primary" onclick="showPage('plan')">Lihat jadwal latihan →</button>
+    <div class="metrics">
+     <div class="metric"><strong id="todayCount">0/0</strong><span>Latihan selesai</span></div>
+     <div class="metric"><strong id="weekCount">0</strong><span>Hari aktif minggu ini</span></div>
+     <div class="metric"><strong id="streakCount">0</strong><span>Hari beruntun</span></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="section-head"><h3>Target hari ini</h3><span class="tiny" id="todayLabel"></span></div>
+    <div class="progress"><i id="todayProgress"></i></div>
+    <p class="tiny" id="progressText">Belum ada latihan yang dicatat.</p>
+    <div class="activity-list" id="todayActivities"></div>
+   </div>
+  </div>
+  <div class="stack">
+   <div class="card">
+    <div class="section-head"><h3>Minggu ini</h3><span class="tiny">Aktivitas</span></div>
+    <div class="week" id="weekStrip"></div>
+   </div>
+   <div class="card">
+    <div class="section-head"><h3>Catatan singkat</h3><span>💡</span></div>
+    <p class="muted" style="margin:0">Awali dengan pemanasan 5–10 menit. Beri jeda istirahat, minum air, dan hentikan latihan jika terasa sakit, pusing, atau tidak nyaman.</p>
+   </div>
+   <div class="card">
+    <div class="section-head"><h3>Mulai timer</h3><span class="tiny">Plank / skipping / istirahat</span></div>
+    <div class="form-row"><div class="field"><label>Durasi (detik)</label><input type="number" id="quickSeconds" min="5" max="3600" value="30"></div><div class="field" style="justify-content:end"><button class="btn primary" onclick="startQuickTimer()">Mulai timer</button></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-plan">
+ <div class="card">
+  <div class="section-head"><h3>Jadwal mingguan</h3><span class="tiny">Bisa disesuaikan dengan kondisi tubuh</span></div>
+  <div id="schedule"></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="section-head"><h3>Checklist latihan hari ini</h3><span class="tiny">Centang setelah selesai</span></div>
+  <div class="activity-list" id="planActivities"></div>
+ </div>
+</section>
+
+<section class="page" id="page-timer">
+ <div class="card">
+  <div class="section-head"><h3>Timer latihan</h3><span class="tiny">Hitung mundur</span></div>
+  <div class="timer-box">
+   <div class="field" style="max-width:240px;margin:auto;text-align:left"><label>Jenis timer</label><select id="timerPreset"><option value="30">Plank — 30 detik</option><option value="60">Skipping — 1 menit</option><option value="45">Istirahat — 45 detik</option><option value="custom">Atur sendiri</option></select></div>
+   <div id="customTimer" class="field" style="max-width:150px;margin:12px auto 0;display:none"><label>Durasi (detik)</label><input id="customSeconds" type="number" min="5" max="3600" value="30"></div>
+   <div class="timer-ring"><div><div class="timer-time" id="timerDisplay">00:30</div><div class="tiny" id="timerStatus">Siap mulai</div></div></div>
+   <div class="timer-controls"><button class="btn primary" id="timerStart">Mulai</button><button class="btn" id="timerReset">Ulangi</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-progress">
+ <div class="grid">
+  <div class="card">
+   <div class="section-head"><h3>Ringkasan progres</h3><span class="tiny">7 hari terakhir</span></div>
+   <div class="metrics">
+    <div class="metric"><strong id="pSessions">0</strong><span>Sesi tercatat</span></div>
+    <div class="metric"><strong id="pMinutes">0</strong><span>Menit aktivitas*</span></div>
+    <div class="metric"><strong id="pDays">0/7</strong><span>Hari aktif</span></div>
+   </div>
+   <p class="tiny">*Durasi hanya dihitung dari aktivitas yang memiliki catatan waktu.</p>
+   <div id="progressBars" style="display:grid;gap:12px;margin-top:20px"></div>
+  </div>
+  <div class="card">
+   <div class="section-head"><h3>Riwayat terbaru</h3><span class="tiny">Catatanmu</span></div>
+   <div id="history"></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="card">
+  <div class="section-head"><h3>Pengaturan latihan</h3><span>⚙️</span></div>
+  <p class="muted">Atur sapaan dan preferensi pengingat. Data latihan tersimpan di perangkat ini.</p>
+  <div class="field"><label>Nama panggilan (opsional)</label><input id="userName" maxlength="24" placeholder="Masukkan nama"></div>
+  <div class="field" style="margin-top:13px"><label>Waktu pengingat</label><input id="reminderTime" type="time" value="17:00"></div>
+  <div style="margin-top:13px"><button class="btn primary" onclick="saveSettings()">Simpan pengaturan</button></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="section-head"><h3>Data aplikasi</h3><span class="tiny">Privat di perangkat</span></div>
+  <p class="muted">Kamu bisa mengunduh salinan riwayat latihan atau menghapus seluruh data aplikasi.</p>
+  <div class="form-row"><button class="btn" onclick="exportData()">Unduh data (.json)</button><button class="btn" onclick="clearData()" style="border-color:#75404a;color:#ff9ba4">Hapus semua data</button></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="section-head"><h3>Tentang LatihanKu</h3><span>💙</span></div>
+  <p class="muted">Teman pencatat kebiasaan aktif. Aplikasi ini bukan pengganti arahan tenaga kesehatan atau pelatih. Sesuaikan aktivitas dengan kemampuanmu dan utamakan keselamatan.</p>
+  <div class="tiny">Versi 1.0 • Data disimpan secara lokal di browser.</div>
+ </div>
+</section>
+</main>
+<footer>LATIHANKU • Konsisten, bertahap, tetap aman.</footer>
+</div>
+
+<nav class="nav">
+ <button class="active" data-page="home"><span>⌂</span>Beranda</button>
+ <button data-page="plan"><span>▦</span>Jadwal</button>
+ <button data-page="timer"><span>◷</span>Timer</button>
+ <button data-page="progress"><span>▥</span>Progres</button>
+ <button data-page="settings"><span>⚙</span>Pengaturan</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const activities=[
+ {id:'run',name:'Lari',icon:'🏃',unit:'menit',hint:'Lari santai sesuai kemampuan',kind:'time'},
+ {id:'push',name:'Push up',icon:'💪',unit:'repetisi',hint:'Jaga gerakan tetap nyaman',kind:'count'},
+ {id:'skip',name:'Skipping',icon:'🪢',unit:'menit',hint:'Lakukan dengan ritme nyaman',kind:'time'},
+ {id:'sit',name:'Sit up',icon:'🧘',unit:'repetisi',hint:'Gerakan perlahan dan terkontrol',kind:'count'},
+ {id:'plank',name:'Plank',icon:'🧍',unit:'detik',hint:'Jaga posisi tubuh tetap stabil',kind:'time'},
+ {id:'bike',name:'Sepeda',icon:'🚴',unit:'menit',hint:'Bersepeda santai di tempat aman',kind:'time'}
+];
+const plans=[
+ {day:1,label:'Senin',items:['run','push','sit','plank']},
+ {day:2,label:'Selasa',items:['skip','bike','plank']},
+ {day:3,label:'Rabu',items:['run','push','sit','plank']},
+ {day:4,label:'Kamis',items:['skip','bike','run']},
+ {day:5,label:'Jumat',items:['run','push','sit','skip']},
+ {day:6,label:'Sabtu',items:['bike','run']},
+ {day:0,label:'Minggu',items:[]}
+];
+const defaults={run:15,push:10,skip:1,sit:12,plank:20,bike:20};
+let data=JSON.parse(localStorage.getItem('latihanku_data')||'{}');
+let settings=JSON.parse(localStorage.getItem('latihanku_settings')||'{}');
+let timerTotal=30,timerLeft=30,timerHandle=null;
+const $=id=>document.getElementById(id);
+const dateKey=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const today=dateKey(new Date());
+function save(){localStorage.setItem('latihanku_data',JSON.stringify(data));render();}
+function getDay(d=today){return data[d]||{}}
+function dayPlan(date=new Date()){return plans.find(p=>p.day===date.getDay())||plans[6]}
+function planned(date=new Date()){return dayPlan(date).items}
+function completed(date=today){let obj=getDay(date);return Object.keys(obj).filter(k=>obj[k]?.done)}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='progress')renderProgress();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function activityRow(id,checked=false,where='today'){
+ const a=activities.find(x=>x.id===id),val=getDay()[id]?.value??defaults[id];
+ return `<div class="activity"><div class="ico">${a.icon}</div><div class="info"><strong>${a.name}</strong><small>${a.hint} • target awal ${defaults[id]} ${a.unit}</small></div><div class="right"><small>${val} ${a.unit}</small><input class="check" type="checkbox" ${checked?'checked':''} aria-label="Tandai ${a.name} selesai" onchange="toggleActivity('${id}',this.checked)"></div></div>`;
+}
+function toggleActivity(id,done){if(!data[today])data[today]={};if(!data[today][id])data[today][id]={value:defaults[id]};data[today][id].done=done;data[today][id].date=new Date().toISOString();save();toast(done?'Latihan dicatat!':'Tanda selesai dibatalkan');}
+function render(){
+ const p=planned(),done=completed(),count=p.filter(id=>getDay()[id]?.done).length;
+ $('todayCount').textContent=`${count}/${p.length||0}`;$('todayProgress').style.width=(p.length?count/p.length*100:0)+'%';
+ $('progressText').textContent=p.length?`${count} dari ${p.length} latihan hari ini selesai.`:'Hari ini jadwal istirahat. Pulihkan tubuh dengan baik.';
+ $('todayLabel').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+ $('todayActivities').innerHTML=p.length?p.map(id=>activityRow(id,!!getDay()[id]?.done)).join():'<div class="empty">🌿 Hari pemulihan. Peregangan ringan boleh dilakukan jika terasa nyaman.</div>';
+ $('planActivities').innerHTML=p.length?p.map(id=>activityRow(id,!!getDay()[id]?.done)).join():'<div class="empty">Hari ini jadwal istirahat. Sampai jumpa di sesi berikutnya!</div>';
+ $('weekStrip').innerHTML=plans.map(pl=>{let dt=new Date();let diff=(pl.day-dt.getDay()+7)%7;let date=new Date(dt);date.setDate(dt.getDate()+diff);let key=dateKey(date);let n=(data[key]?Object.values(data[key]).filter(v=>v.done).length:0);return `<div class="day ${pl.day===dt.getDay()?'today':''} ${n?'done':''}">${pl.label.slice(0,3)}<b>${date.getDate()}</b></div>`}).join('');
+ const now=new Date();$('greeting').textContent=`${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()}`;
+ $('weekCount').textContent=activeDays(7);$('streakCount').textContent=streak();
+ $('schedule').innerHTML=plans.map(pl=>`<div class="log-item"><div><strong>${pl.label}</strong><div class="tiny">${pl.items.length?pl.items.map(id=>activities.find(a=>a.id===id).name).join(' • '):'Istirahat / pemulihan'}</div></div><span class="tag">${pl.items.length?'Latihan':'Recovery'}</span></div>`).join('');
+ $('userName').value=settings.name||'';$('reminderTime').value=settings.time||'17:00';
+}
+function activeDays(n){let total=0;for(let i=0;i<n;i++){let d=new Date();d.setDate(d.getDate()-i);if(Object.values(data[dateKey(d)]||{}).some(v=>v.done))total++;}return total;}
+function streak(){let n=0;for(let i=0;i<60;i++){let d=new Date();d.setDate(d.getDate()-i);if(Object.values(data[dateKey(d)]||{}).some(v=>v.done))n++;else if(i>0)break;}return n;}
+function renderProgress(){
+ let keys=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);keys.push(dateKey(d));}
+ let sessions=0,minutes=0,days=0;keys.forEach(k=>{let vals=Object.values(data[k]||{}).filter(v=>v.done);if(vals.length)days++;sessions+=vals.length;vals.forEach(v=>{if(typeof v.value==='number')minutes+=v.unit==='detik'?v.value/60:(v.unit==='menit'?v.value:0)})});
+ $('pSessions').textContent=sessions;$('pMinutes').textContent=Math.round(minutes);$('pDays').textContent=days+'/7';
+ $('progressBars').innerHTML=activities.map(a=>{let n=keys.reduce((s,k)=>s+((data[k]||{})[a.id]?.done?1:0),0);return `<div><div class="section-head"><strong>${a.icon} ${a.name}</strong><span class="tiny">${n} kali</span></div><div class="progress"><i style="width:${n/7*100}%"></i></div></div>`}).join('');
+ let entries=[];keys.reverse().forEach(k=>Object.entries(data[k]||{}).forEach(([id,v])=>{if(v.done)entries.push({k,id,v})}));entries.reverse();
+ $('history').innerHTML=entries.length?entries.slice(0,18).map(e=>`<div class="log-item"><div><strong>${activities.find(a=>a.id===e.id).icon} ${activities.find(a=>a.id===e.id).name}</strong><div class="tiny">${new Date(e.k+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</div></div><span class="tag">${e.v.value} ${activities.find(a=>a.id===e.id).unit}</span></div>`).join(''):'<div class="empty">Belum ada catatan. Selesaikan latihan untuk mulai mengisi progres.</div>';
+}
+function startQuickTimer(){let n=Math.max(5,Math.min(3600,Number($('quickSeconds').value)||30));$('timerPreset').value='custom';$('customTimer').style.display='grid';$('customSeconds').value=n;setTimer(n);showPage('timer');startTimer();}
+function setTimer(n){timerTotal=n;timerLeft=n;updateTimer();}
+function updateTimer(){$('timerDisplay').textContent=`${String(Math.floor(timerLeft/60)).padStart(2,'0')}:${String(timerLeft%60).padStart(2,'0')}`;}
+function startTimer(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;}$('timerStatus').textContent='Sedang berjalan';$('timerStart').textContent='Jeda';timerHandle=setInterval(()=>{timerLeft--;updateTimer();if(timerLeft<=0){clearInterval(timerHandle);timerHandle=null;$('timerStatus').textContent='Selesai!';$('timerStart').textContent='Mulai lagi';toast('Timer selesai!');if('vibrate'in navigator)navigator.vibrate([180,80,180]);}},1000);}
+$('timerStart').onclick=()=>{if(timerHandle){clearInterval(timerHandle);timerHandle=null;$('timerStart').textContent='Lanjut';$('timerStatus').textContent='Dijeda';}else{if(timerLeft<=0)timerLeft=timerTotal;startTimer();}};
+$('timerReset').onclick=()=>{if(timerHandle)clearInterval(timerHandle);timerHandle=null;timerLeft=timerTotal;updateTimer();$('timerStatus').textContent='Siap mulai';$('timerStart').textContent='Mulai';};
+$('timerPreset').onchange=()=>{let v=$('timerPreset').value;$('customTimer').style.display=v==='custom'?'grid':'none';if(v!=='custom')setTimer(Number(v));else setTimer(Math.max(5,Number($('customSeconds').value)||30));};
+$('customSeconds').onchange=()=>setTimer(Math.max(5,Math.min(3600,Number($('customSeconds').value)||30)));
+function saveSettings(){settings={name:$('userName').value.trim(),time:$('reminderTime').value};localStorage.setItem('latihanku_settings',JSON.stringify(settings));toast('Pengaturan tersimpan');}
+function exportData(){let blob=new Blob([JSON.stringify({data,settings,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='latihanku-data.json';a.click();URL.revokeObjectURL(a.href);}
+function clearData(){if(confirm('Hapus seluruh riwayat latihan dan pengaturan dari perangkat ini? Tindakan ini tidak bisa dibatalkan.')){data={};settings={};localStorage.removeItem('latihanku_data');localStorage.removeItem('latihanku_settings');render();renderProgress();toast('Data lokal dihapus');}}
+$('notifBtn').onclick=async()=>{if(!('Notification'in window)){toast('Browser ini belum mendukung notifikasi');return;}let p=await Notification.requestPermission();toast(p==='granted'?'Izin notifikasi aktif':'Izin notifikasi belum diberikan');if(p==='granted')new Notification('LatihanKu',{body:'Notifikasi aktif. Ingat untuk berlatih dengan aman!'});};
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false;});$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true;}};
+if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+render();
+</script>
+</body></html>
